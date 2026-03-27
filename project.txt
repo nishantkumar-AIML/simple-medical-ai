@@ -1,0 +1,55 @@
+The development of this medical diagnosis expert system begins with
+ setting up the environment and importing crucial Python libraries.
+  The script utilizes pandas for structured data manipulation,
+   allowing the system to read and process tabular data seamlessly. 
+   Alongside it, numpy is imported to handle high-performance mathematical
+    operations and array transformations, which are fundamental to machine learning 
+    workflows. The core intelligence of the system is powered by the MultinomialNB 
+    algorithm from the scikit-learn library, a probabilistic classifier that is 
+    particularly effective for discrete features like symptom occurrences. Finally,
+     the warnings module is incorporated specifically to suppress non-critical system 
+     alerts, ensuring that the command-line interface remains clean and user-friendly
+      during execution.
+
+Once the tools are initialized, the system moves into the data ingestion and
+ preprocessing phase. It reads the Kaggle dataset, typically named 'Training.csv', 
+ converting it into a structured Pandas DataFrame. Real-world datasets often contain 
+ anomalies, such as empty trailing columns or missing values, which can cause
+  algorithms to fail. To prevent this, the script applies data cleaning techniques by 
+  dropping any columns and rows that contain 'NaN' (Not a Number) values. Following 
+  this cleanup, the dataset is divided into two distinct parts: the features 
+  (designated as 'X'), which encompass all the symptom columns, and the target 
+  variable (designated as 'y'), which contains the actual disease names or prognoses.
+   A comprehensive list of all available symptoms is also extracted and stored for 
+   later use during the user input mapping phase.
+
+With the data properly structured, the script proceeds to the model training phase,
+ which essentially acts as the brain of the expert system. An instance of the
+  Multinomial Naive Bayes classifier is created and immediately trained using 
+  the fit method. During this fitting process, the algorithm analyzes the relationship 
+  between the features ('X') and the target ('y'). It mathematically calculates the
+   underlying probabilities of various symptom combinations leading to specific 
+   diseases. Unlike strict rule-based systems, this probabilistic approach allows 
+   the model to make highly educated guesses even if a user presents an incomplete
+    or unusual set of symptoms, making it highly robust for medical inference.
+
+The core functionality of the application lies within its inference mechanism,
+ encapsulated in the prediction function. When a user provides a list of symptoms,
+  the function first generates a zero-filled NumPy array that matches the exact
+   length of the database's total symptom list. It then iterates through the user's
+    input, verifying each symptom against the database and toggling the corresponding 
+    index in the array from zero to one. To maintain compatibility with the trained
+     model and avoid feature name warnings, this binary array is converted back into
+      a single-row Pandas DataFrame. The model then processes this DataFrame using the
+       predict method to determine the most likely disease and the predict_proba method 
+       to extract the maximum confidence score, converting it into a readable percentage.
+
+Finally, the script implements a continuous loop to manage user interaction through 
+the command-line interface. It presents a clear prompt asking the user to input their
+ symptoms separated by commas. The system systematically captures this raw string, 
+ converts it to lowercase, removes any extraneous whitespace, and splits it into a
+  manageable Python list. This parsed list is then fed directly into the prediction 
+  function. The resulting diagnosis, along with its calculated confidence score, is
+   printed back to the terminal. This loop continues indefinitely, allowing for multiple
+    consecutive diagnostic tests, until the user explicitly types 'exit' to safely shut
+     down the inference engine.

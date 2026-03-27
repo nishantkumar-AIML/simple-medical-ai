@@ -1,0 +1,55 @@
+1. Importing Libraries
+The script begins by importing the necessary Python libraries required for
+ data manipulation and machine learning. pandas (imported as pd) is used for
+  reading and manipulating tabular data, while numpy (np) is essential for 
+  fast numerical and array operations. The MultinomialNB class from scikit-learn
+   is imported to serve as the core probabilistic algorithm for the expert system.
+   Finally, the warnings module is utilized to filter out and hide unnecessary 
+   system warnings, keeping the terminal output clean and user-friendly.
+
+2. Data Loading and Cleaning
+Next, the code loads the Kaggle dataset using pd.read_csv('Training.csv') 
+and stores it in a Pandas DataFrame called df. Because real-world datasets
+ often contain formatting errors, data cleaning is performed immediately to prevent
+  algorithm crashes. The df.dropna(axis=1, how='all', inplace=True) line removes any
+   completely empty trailing columns (which are often imported accidentally as 'NaN' 
+   from CSV files), and df.dropna(inplace=True) deletes any remaining rows that contain
+    missing values, ensuring the machine learning model receives clean, high-quality data.
+
+3. Setting Up Features and Target Variables
+After cleaning the data, the script separates the dataset into features (the inputs) 
+and the target variable (the output to predict). The X variable stores all the symptom
+columns by dropping the 'prognosis' column from the DataFrame. Conversely, the y variable
+ isolates only the 'prognosis' column, which contains the actual disease names. 
+ Additionally, a variable named all_symptoms stores a complete list of all column 
+ names so the system can map the user's text input to the correct dataset features later.
+
+4. Training the AI Model
+The actual training of the machine learning model happens in the next block. 
+An instance of the Naive Bayes classifier is created using 
+inference_engine = MultinomialNB(). Following this, the inference_engine.fit(X, y)
+ command is executed. This crucial step feeds the symptoms data (X) and their
+  corresponding diseases (y) into the algorithm, allowing the model to mathematically
+   learn the underlying patterns and probability distributions that connect specific
+    symptoms to specific medical conditions.
+
+5. The Prediction Logic
+The predict_disease(user_symptoms) function handles the core inference logic.
+ It starts by creating an array of zeros using np.zeros, which matches the exact 
+ length of the total symptoms list, representing a default state where no symptoms 
+ are present. It then loops through the user's input, finds the index of each valid 
+ symptom in the all_symptoms list, and changes the corresponding zero to a one in the 
+ array. This binary array is converted back into a Pandas DataFrame (input_df) to
+  maintain feature names. The script then uses inference_engine.predict(input_df)
+   to determine the most likely disease and inference_engine.predict_proba(input_df) 
+   to calculate the exact confidence percentage of that specific diagnosis.
+
+6. User Interaction Interface
+Finally, the code sets up a command-line interface using an infinite while True: loop,
+ allowing the program to run continuously without restarting. It uses the input() 
+ function to capture the user's symptoms, converts the text to lowercase, and strips 
+ extra spaces. The split(',') method breaks the comma-separated string into a proper
+  Python list. This list is passed to the prediction function, and the resulting 
+  disease name along with its confidence score are printed to the terminal. If the user
+   types 'exit', a break statement gracefully terminates the loop and stops the Python 
+   script.
